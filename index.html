@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskNova - Smart To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2 class="logo">✦ TaskMugi</h2>
+        <p class="menu-title">MENU</p>
+
+        <button class="nav active" data-filter="all">▦ Dashboard</button>
+        <button class="nav" data-filter="pending">◷ Pending Tasks</button>
+        <button class="nav" data-filter="completed">✓ Completed Tasks</button>
+
+        <div class="sidebar-bottom">
+            <div class="quote">
+                <b>✧ Daily Motivation</b>
+                <p id="quote">Small steps lead to big achievements.</p>
+            </div>
+            <button id="themeBtn">☾ Change Theme</button>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="header">
+            <div>
+                <p id="todayDate"></p>
+                <h1 id="greeting">Welcome!</h1>
+                <p class="sub">Let's make today productive.</p>
+            </div>
+            <div class="avatar">TM</div>
+        </header>
+
+        <!-- Task Statistics -->
+        <section class="stats">
+            <div class="stat">
+                <span>Total Tasks</span>
+                <h2 id="totalCount">0</h2>
+                <small>All tasks</small>
+            </div>
+
+            <div class="stat">
+                <span>Pending</span>
+                <h2 id="pendingCount">0</h2>
+                <small>To be completed</small>
+            </div>
+
+            <div class="stat">
+                <span>Completed</span>
+                <h2 id="completedCount">0</h2>
+                <small>Successfully done</small>
+            </div>
+
+            <div class="stat">
+                <span>Overdue</span>
+                <h2 id="overdueCount">0</h2>
+                <small>Needs attention</small>
+            </div>
+        </section>
+
+        <!-- Productivity -->
+        <section class="productivity">
+            <div class="progress-info">
+                <div>
+                    <h3>Your Productivity</h3>
+                    <p>Keep moving towards your goals!</p>
+                </div>
+                <strong id="progressPercent">0%</strong>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+
+            <p>🔥 Daily Streak: <strong id="streakCount">0</strong> days</p>
+        </section>
+
+        <!-- Add Task -->
+        <section class="task-section">
+
+            <div class="section-heading">
+                <h2>My Tasks</h2>
+                <p>Organize your day, one task at a time.</p>
+            </div>
+
+            <form id="taskForm">
+
+                <input type="hidden" id="editId">
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter your task..."
+                    maxlength="100"
+                    required
+                >
+
+                <select id="categoryInput">
+                    <option value="Study">Study</option>
+                    <option value="Work">Work</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Health">Health</option>
+                </select>
+
+                <select id="priorityInput">
+                    <option value="Low">Low Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="High">High Priority</option>
+                </select>
+
+                <input type="date" id="dueDateInput">
+
+                <button type="submit" id="submitBtn">+ Add Task</button>
+
+            </form>
+
+            <!-- Search and Sort -->
+            <div class="toolbar">
+                <input type="search" id="searchInput"
+                    placeholder="🔍 Search tasks...">
+
+                <select id="sortSelect">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="priority">Priority First</option>
+                    <option value="deadline">Due Date</option>
+                </select>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+
+            <!-- Tasks -->
+            <div id="taskList"></div>
+
+            <div id="emptyState">
+                <div class="empty-icon">✦</div>
+                <h3>No tasks found!</h3>
+                <p>Add a new task and start being productive.</p>
+            </div>
+
+        </section>
+
+        <footer>
+            Made with ♥ | TaskMugiS Productivity Manager
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
